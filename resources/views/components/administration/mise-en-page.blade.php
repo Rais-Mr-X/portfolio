@@ -7,13 +7,19 @@
             ['Tableau de bord', 'administration.tableau-de-bord', 'administration.tableau-de-bord'],
             ['Messages', 'administration.messages.index', 'administration.messages.*'],
         ],
+        'CRM' => [
+            ['Pipeline des missions', 'administration.missions.index', 'administration.missions.*'],
+            ['Contacts', 'administration.contacts.index', 'administration.contacts.*'],
+        ],
         'Contenus' => [
             ['Projets', 'administration.projets.index', 'administration.projets.*'],
+            ['Blog', 'administration.articles.index', 'administration.articles.*'],
             ['Services & tarifs', 'administration.services.index', 'administration.services.*'],
             ['Parcours', 'administration.experiences.index', 'administration.experiences.*'],
             ['Formations & distinctions', 'administration.certifications.index', 'administration.certifications.*'],
             ['Compétences', 'administration.competences.index', 'administration.competences.*'],
             ['Documents', 'administration.documents.index', 'administration.documents.*'],
+            ['Boîte à outils', 'administration.outils.index', 'administration.outils.*'],
             ['Textes & galerie', 'administration.elements.index', 'administration.elements.*'],
         ],
         'Identité' => [

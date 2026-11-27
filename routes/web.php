@@ -1,15 +1,20 @@
 <?php
 
 use App\Http\Controllers\AccueilController;
+use App\Http\Controllers\Administration\ArticleController;
 use App\Http\Controllers\Administration\CertificationController;
 use App\Http\Controllers\Administration\CompetenceController;
+use App\Http\Controllers\Administration\ContactCrmController;
 use App\Http\Controllers\Administration\CvController;
 use App\Http\Controllers\Administration\DocumentController;
 use App\Http\Controllers\Administration\ElementPageController;
 use App\Http\Controllers\Administration\ExperienceController;
 use App\Http\Controllers\Administration\ImageProjetController;
 use App\Http\Controllers\Administration\MessageController;
+use App\Http\Controllers\Administration\MissionController;
 use App\Http\Controllers\Administration\MotDePasseController;
+use App\Http\Controllers\Administration\NoteCrmController;
+use App\Http\Controllers\Administration\OutilController;
 use App\Http\Controllers\Administration\ProfilController;
 use App\Http\Controllers\Administration\ProjetController;
 use App\Http\Controllers\Administration\ReseauSocialController;
@@ -18,6 +23,8 @@ use App\Http\Controllers\Administration\ServiceController;
 use App\Http\Controllers\Administration\TableauDeBordController;
 use App\Http\Controllers\AProposController;
 use App\Http\Controllers\AuthentificationController;
+use App\Http\Controllers\BlogController;
+use App\Http\Controllers\BoiteAOutilsController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DocumentPublicController;
 use App\Http\Controllers\PageServicesController;
@@ -35,6 +42,9 @@ Route::get('/projets', [ProjetPublicController::class, 'index'])->name('projets.
 Route::get('/projets/{projet:slug}', [ProjetPublicController::class, 'afficher'])->name('projets.afficher');
 Route::get('/services', PageServicesController::class)->name('services');
 Route::get('/parcours', ParcoursController::class)->name('parcours');
+Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
+Route::get('/blog/{article}', [BlogController::class, 'afficher'])->name('blog.afficher');
+Route::get('/boite-a-outils', BoiteAOutilsController::class)->name('outils');
 Route::get('/documents', [DocumentPublicController::class, 'index'])->name('documents.index');
 Route::get('/documents/{document}/telecharger', [DocumentPublicController::class, 'telecharger'])->middleware('throttle:30,1')->name('documents.telecharger');
 Route::get('/contact', [ContactController::class, 'creer'])->name('contact');
@@ -58,6 +68,13 @@ Route::prefix('administration')->name('administration.')->middleware(['auth', 'a
     Route::resource('certifications', CertificationController::class)->except('show');
     Route::delete('projets/{projet}/images/{image}', [ImageProjetController::class, 'supprimer'])->name('projets.images.supprimer');
     Route::resource('documents', DocumentController::class)->except('show');
+    Route::resource('articles', ArticleController::class)->except('show');
+    Route::resource('outils', OutilController::class)->except('show');
+    Route::resource('contacts', ContactCrmController::class)->parameters(['contacts' => 'contact']);
+    Route::post('messages/{message}/crm', [ContactCrmController::class, 'depuisMessage'])->name('messages.vers-crm');
+    Route::resource('missions', MissionController::class);
+    Route::post('missions/{mission}/notes', [NoteCrmController::class, 'store'])->name('missions.notes.store');
+    Route::delete('missions/{mission}/notes/{note}', [NoteCrmController::class, 'destroy'])->name('missions.notes.destroy');
     Route::resource('services', ServiceController::class)->except('show');
     Route::resource('reseaux', ReseauSocialController::class)->except('show')->parameters(['reseaux' => 'reseau']);
     Route::resource('elements', ElementPageController::class)->except('show')->parameters(['elements' => 'element']);

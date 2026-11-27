@@ -12,6 +12,20 @@
         @endforeach
     </div>
 
+    <section class="carte mt-8 p-6">
+        <div class="flex items-center justify-between gap-4">
+            <h2 class="font-titre text-lg font-extrabold">Missions en cours (CRM)</h2>
+            <a href="{{ route('administration.missions.index') }}" class="text-sm font-semibold text-bleu-700 dark:text-or-300">Pipeline</a>
+        </div>
+        <ul class="mt-4 grid gap-2">
+            @forelse ($missionsAVenir as $mission)
+                <li><a href="{{ route('administration.missions.show', $mission) }}" class="flex flex-wrap items-center justify-between gap-3 rounded-xl p-3 hover:bg-bleu-50 dark:hover:bg-white/5"><span><span class="font-semibold">{{ $mission->titre }}</span> <span class="text-sm text-slate-500">· {{ $mission->statut->libelle() }}@if ($mission->contact) · {{ $mission->contact->nom }}@endif</span></span>@if ($mission->echeance)<span @class(['font-mono text-xs', 'text-red-600' => $mission->estEnRetard(), 'text-slate-500' => ! $mission->estEnRetard()])>{{ $mission->echeance->translatedFormat('d M Y') }}</span>@endif</a></li>
+            @empty
+                <li class="text-sm text-slate-500">Aucune mission ouverte. <a href="{{ route('administration.missions.create') }}" class="font-semibold text-bleu-700 dark:text-or-300">En créer une</a></li>
+            @endforelse
+        </ul>
+    </section>
+
     <div class="mt-8 grid gap-6 xl:grid-cols-2">
         <section class="carte p-6">
             <div class="flex items-center justify-between gap-4">

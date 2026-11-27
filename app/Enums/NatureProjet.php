@@ -14,6 +14,8 @@ enum NatureProjet: string
     case Equipe = 'equipe';
     case Recherche = 'recherche';
     case Hackathon = 'hackathon';
+    case Photographie = 'photographie';
+    case CommunicationDigitale = 'communication_digitale';
 
     public function libelle(): string
     {
@@ -24,6 +26,8 @@ enum NatureProjet: string
             self::Equipe => 'Projet d’équipe',
             self::Recherche => 'Recherche & conception',
             self::Hackathon => 'Hackathon',
+            self::Photographie => 'Photographie',
+            self::CommunicationDigitale => 'Communication digitale',
         };
     }
 }

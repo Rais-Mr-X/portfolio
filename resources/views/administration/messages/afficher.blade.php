@@ -15,6 +15,7 @@
             @if ($message->telephone)
                 <a href="https://wa.me/{{ preg_replace('/\D/', '', $message->telephone) }}" target="_blank" rel="noopener" class="bouton-contour"><x-icone nom="whatsapp" class="size-4" /> WhatsApp</a>
             @endif
+            <form method="POST" action="{{ route('administration.messages.vers-crm', $message) }}">@csrf<button class="bouton-contour">Suivre dans le CRM</button></form>
             <form method="POST" action="{{ route('administration.messages.supprimer', $message) }}" class="ml-auto">@csrf @method('DELETE')<button class="bouton text-red-600" onclick="return confirm('Supprimer ce message ?')">Supprimer</button></form>
         </div>
     </article>

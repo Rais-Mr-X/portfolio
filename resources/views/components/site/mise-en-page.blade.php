@@ -11,7 +11,12 @@
         ['libelle' => 'Projets', 'route' => 'projets.index', 'motif' => 'projets.*'],
         ['libelle' => 'Services', 'route' => 'services', 'motif' => 'services'],
         ['libelle' => 'Parcours', 'route' => 'parcours', 'motif' => 'parcours'],
-        ['libelle' => 'Documents', 'route' => 'documents.index', 'motif' => 'documents.*'],
+        ['libelle' => 'Blog', 'route' => 'blog.index', 'motif' => 'blog.*'],
+    ];
+    $liensSecondaires = [
+        ['libelle' => 'Boîte à outils', 'route' => 'outils'],
+        ['libelle' => 'Documents', 'route' => 'documents.index'],
+        ['libelle' => 'Contact', 'route' => 'contact'],
     ];
     $lienWhatsapp = $profil->lienWhatsapp();
     $donneesStructurees = [
@@ -94,6 +99,9 @@
                         {{ $element['libelle'] }} <x-icone nom="fleche" class="size-4 opacity-40" />
                     </a>
                 @endforeach
+                @foreach ($liensSecondaires as $element)
+                    <a href="{{ route($element['route']) }}" class="rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-bleu-50 dark:text-slate-300 dark:hover:bg-white/5">{{ $element['libelle'] }}</a>
+                @endforeach
                 <a href="{{ route('contact') }}" class="bouton-principal mt-3"><span class="led"></span> Me contacter</a>
             </div>
         </nav>
@@ -125,10 +133,9 @@
             <div>
                 <p class="font-mono text-xs tracking-[0.2em] text-bleu-300 uppercase">Explorer</p>
                 <ul class="mt-5 grid gap-3 text-sm">
-                    @foreach ($navigation as $element)
+                    @foreach ([...$navigation, ...$liensSecondaires] as $element)
                         <li><a href="{{ route($element['route']) }}" class="transition hover:text-or-300">{{ $element['libelle'] }}</a></li>
                     @endforeach
-                    <li><a href="{{ route('contact') }}" class="transition hover:text-or-300">Contact</a></li>
                 </ul>
             </div>
 
