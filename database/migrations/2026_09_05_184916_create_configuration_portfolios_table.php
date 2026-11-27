@@ -15,15 +15,14 @@ return new class extends Migration
             $table->id();
             $table->string('nom_complet');
             $table->string('titre_professionnel');
+            $table->string('signature')->nullable();
             $table->text('biographie_courte');
             $table->longText('biographie_complete');
             $table->string('email');
-            $table->string('telephone')->nullable();
+            $table->string('whatsapp', 20)->nullable();
             $table->string('ville')->nullable();
-            $table->string('linkedin')->nullable();
-            $table->string('github')->nullable();
+            $table->string('disponibilite')->nullable();
             $table->string('cv')->nullable();
-            $table->json('statistiques')->nullable();
             $table->timestamps();
         });
     }

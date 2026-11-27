@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enums\NiveauCompetence;
 use App\Models\Competence;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -18,7 +19,11 @@ class CompetenceFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'nom' => fake()->unique()->word(),
+            'categorie' => 'Back-end',
+            'niveau' => NiveauCompetence::Pratique,
+            'ordre' => 0,
+            'active' => true,
         ];
     }
 }

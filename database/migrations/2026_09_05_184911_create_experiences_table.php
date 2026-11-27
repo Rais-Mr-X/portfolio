@@ -13,13 +13,16 @@ return new class extends Migration
     {
         Schema::create('experiences', function (Blueprint $table) {
             $table->id();
+            $table->string('type', 30)->index();
             $table->string('poste');
             $table->string('organisation');
             $table->string('lieu')->nullable();
             $table->text('description');
+            $table->text('lecon')->nullable();
             $table->date('date_debut');
             $table->date('date_fin')->nullable();
             $table->boolean('en_cours')->default(false)->index();
+            $table->boolean('publie')->default(true)->index();
             $table->unsignedSmallInteger('ordre')->default(0);
             $table->timestamps();
         });

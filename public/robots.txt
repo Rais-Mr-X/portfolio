@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /administration/
-Sitemap: /sitemap.xml

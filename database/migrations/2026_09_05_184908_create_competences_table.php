@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('nom');
             $table->string('categorie')->index();
-            $table->unsignedTinyInteger('niveau')->default(50);
-            $table->string('icone')->nullable();
+            $table->string('niveau', 30);
+            $table->string('contexte')->nullable();
             $table->unsignedSmallInteger('ordre')->default(0);
             $table->boolean('active')->default(true)->index();
             $table->timestamps();

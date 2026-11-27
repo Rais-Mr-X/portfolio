@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Enums\NiveauCompetence;
+use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -10,15 +12,19 @@ class Competence extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['nom', 'categorie', 'niveau', 'icone', 'ordre', 'active'];
+    protected $fillable = ['nom', 'categorie', 'niveau', 'contexte', 'ordre', 'active'];
 
+    /**
+     * @return array<string, string>
+     */
     protected function casts(): array
     {
-        return ['active' => 'boolean'];
+        return ['niveau' => NiveauCompetence::class, 'active' => 'boolean'];
     }
 
-    public function scopeActives(Builder $requete): Builder
+    #[Scope]
+    protected function actives(Builder $requete): void
     {
-        return $requete->where('active', true);
+        $requete->where('active', true);
     }
 }

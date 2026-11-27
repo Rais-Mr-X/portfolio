@@ -42,4 +42,12 @@ class UserFactory extends Factory
             'email_verified_at' => null,
         ]);
     }
+
+    /**
+     * Utilisateur autorisé à accéder à l'administration du portfolio.
+     */
+    public function administrateur(): static
+    {
+        return $this->state(fn (array $attributs): array => ['est_administrateur' => true]);
+    }
 }

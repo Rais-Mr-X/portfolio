@@ -13,10 +13,14 @@ return new class extends Migration
     {
         Schema::create('certifications', function (Blueprint $table) {
             $table->id();
+            $table->string('type', 30)->index();
             $table->string('titre');
             $table->string('organisme');
+            $table->text('description')->nullable();
             $table->date('date_obtention')->nullable();
+            $table->boolean('en_cours')->default(false);
             $table->string('lien_preuve')->nullable();
+            $table->boolean('publie')->default(true)->index();
             $table->unsignedSmallInteger('ordre')->default(0);
             $table->timestamps();
         });
