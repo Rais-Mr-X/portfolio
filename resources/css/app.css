@@ -3,7 +3,339 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Charte Israël Mukadi
+ * - Bleu MI (#004AAD) : structure, navigation, boutons principaux.
+ * - Or MI (#FFDE59) : accents, LED, mises en avant.
+ * - Gingembre (#C9832E) : signature (racine, « prescriptions », leçons), jamais dominante.
+ * - Puces numériques : pistes, broches, pastilles et LED. Aplats uniquement : aucun dégradé.
+ */
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-titre: 'Montserrat', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --color-bleu-50: #f2f6fd;
+    --color-bleu-100: #e3ecfa;
+    --color-bleu-200: #c2d5f3;
+    --color-bleu-300: #8fb2e8;
+    --color-bleu-400: #4f86d6;
+    --color-bleu-500: #1d63c3;
+    --color-bleu-600: #004aad;
+    --color-bleu-700: #003c8d;
+    --color-bleu-800: #032f6d;
+    --color-bleu-900: #06224d;
+    --color-bleu-950: #041631;
+
+    --color-or-50: #fffbea;
+    --color-or-100: #fff4c7;
+    --color-or-200: #ffeb94;
+    --color-or-300: #ffde59;
+    --color-or-400: #f8ca2b;
+    --color-or-500: #e2ad10;
+    --color-or-600: #b9860a;
+    --color-or-700: #8f640d;
+
+    --color-gingembre-50: #fdf6ec;
+    --color-gingembre-100: #f8e7cf;
+    --color-gingembre-200: #f0cf9f;
+    --color-gingembre-400: #dc9a45;
+    --color-gingembre-500: #c9832e;
+    --color-gingembre-600: #a8681f;
+    --color-gingembre-700: #8a5416;
+
+    --color-encre: #0d1626;
+    --color-papier: #f6f7fa;
+    --color-nuit: #050b17;
+
+    --animate-apparition: apparition 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    --animate-defilement: defilement 40s linear infinite;
+    --animate-impulsion: impulsion 3.2s linear infinite;
+    --animate-led: led 2.4s ease-in-out infinite;
+    --animate-flotte: flotte 6s ease-in-out infinite;
+    --animate-balayage: balayage 4s linear infinite;
+
+    @keyframes apparition {
+        from {
+            opacity: 0;
+            transform: translateY(28px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes defilement {
+        to {
+            transform: translateX(-50%);
+        }
+    }
+
+    @keyframes impulsion {
+        from {
+            stroke-dashoffset: 0;
+        }
+        to {
+            stroke-dashoffset: -400;
+        }
+    }
+
+    @keyframes led {
+        0%,
+        100% {
+            opacity: 1;
+        }
+        50% {
+            opacity: 0.25;
+        }
+    }
+
+    @keyframes flotte {
+        0%,
+        100% {
+            transform: translateY(0) rotate(-4deg);
+        }
+        50% {
+            transform: translateY(-10px) rotate(2deg);
+        }
+    }
+
+    @keyframes balayage {
+        from {
+            transform: translateY(-100%);
+        }
+        to {
+            transform: translateY(1200%);
+        }
+    }
+}
+
+@layer base {
+    html {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        @apply bg-papier font-sans text-encre antialiased dark:bg-nuit dark:text-slate-100;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        @apply font-titre text-balance;
+    }
+
+    ::selection {
+        @apply bg-or-300 text-bleu-950;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-or-400;
+    }
+}
+
+@utility bouton {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition duration-200 disabled:opacity-60;
+}
+
+@utility carte {
+    @apply relative overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 dark:border-white/10 dark:bg-bleu-950/60;
+}
+
+@layer components {
+    /* Toute la largeur utile de l'écran, avec des marges qui grandissent avec lui. */
+    .conteneur {
+        @apply mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-12 xl:px-16;
+    }
+
+    .surtitre {
+        @apply inline-flex items-center gap-2.5 font-mono text-xs font-semibold tracking-[0.2em] text-bleu-600 uppercase dark:text-or-300;
+    }
+
+    .surtitre::before {
+        content: '';
+        @apply size-2 rotate-45 rounded-[2px] bg-or-400 ring-2 ring-or-200 dark:ring-or-700;
+    }
+
+    .titre-section {
+        @apply text-3xl leading-[1.1] font-extrabold tracking-tight sm:text-4xl xl:text-5xl;
+    }
+
+    .bouton-principal {
+        @apply bouton bg-bleu-600 text-white shadow-[0_10px_30px_-10px] shadow-bleu-600/60 hover:-translate-y-0.5 hover:bg-bleu-700;
+    }
+
+    .bouton-or {
+        @apply bouton bg-or-300 text-bleu-950 shadow-[0_10px_30px_-12px] shadow-or-500/70 hover:-translate-y-0.5 hover:bg-or-400;
+    }
+
+    .bouton-contour {
+        @apply bouton border border-bleu-200 bg-white/60 text-bleu-700 hover:border-bleu-400 hover:bg-bleu-50 dark:border-bleu-800 dark:bg-transparent dark:text-bleu-100 dark:hover:bg-bleu-900/50;
+    }
+
+    .bouton-clair {
+        @apply bouton border border-white/25 text-white hover:border-or-300 hover:text-or-300;
+    }
+
+    .carte-interactive {
+        @apply carte hover:-translate-y-1 hover:border-bleu-300 hover:shadow-[0_24px_50px_-24px] hover:shadow-bleu-900/40 dark:hover:border-or-400/50;
+    }
+
+    .carte-interactive .coin-puce {
+        @apply opacity-0 transition duration-300;
+    }
+
+    .carte-interactive:hover .coin-puce {
+        @apply opacity-100;
+    }
+
+    /* Carte « puce » : broches latérales façon circuit intégré. */
+    .carte-puce {
+        @apply carte;
+    }
+
+    .carte-puce::before,
+    .carte-puce::after {
+        content: '';
+        @apply pointer-events-none absolute inset-y-6 w-1.5 opacity-60 transition-opacity duration-300;
+        background-image: url('/images/motifs/broches.svg');
+        background-repeat: repeat-y;
+        background-size: 6px 18px;
+    }
+
+    .carte-puce::before {
+        @apply left-0;
+    }
+
+    .carte-puce::after {
+        @apply right-0;
+    }
+
+    .carte-puce:hover::before,
+    .carte-puce:hover::after {
+        @apply opacity-100;
+    }
+
+    .texture-circuit {
+        background-image: url('/images/motifs/circuit-texture.svg');
+        background-size: 240px 240px;
+    }
+
+    .texture-points {
+        background-image: url('/images/motifs/points.svg');
+        background-size: 24px 24px;
+    }
+
+    /* Soulignement animé par pseudo-élément (sans dégradé). */
+    .lien-souligne {
+        @apply relative;
+    }
+
+    .lien-souligne::after {
+        content: '';
+        @apply absolute -bottom-0.5 left-0 h-0.5 w-full origin-left scale-x-0 bg-or-400 transition-transform duration-300;
+    }
+
+    .lien-souligne:hover::after,
+    .lien-souligne[aria-current='page']::after {
+        @apply scale-x-100;
+    }
+
+    .led {
+        @apply inline-block size-2 rounded-full bg-or-300 animate-led;
+    }
+
+    /* Grand numéro de section en contour, en arrière-plan des titres. */
+    .numero-fantome {
+        @apply pointer-events-none font-titre leading-none font-extrabold text-transparent select-none;
+        -webkit-text-stroke: 1.5px var(--color-bleu-200);
+    }
+
+    .dark .numero-fantome {
+        -webkit-text-stroke-color: var(--color-bleu-900);
+    }
+
+    /* Barre de progression de lecture, en haut de l'écran. */
+    .barre-progression {
+        @apply fixed inset-x-0 top-0 z-50 h-[3px] origin-left bg-or-400;
+        transform: scaleX(var(--progression, 0));
+    }
+}
+
+/* Apparition au défilement, pilotée par resources/js/app.js. */
+[data-apparition] {
+    opacity: 0;
+    transform: translateY(28px);
+}
+
+[data-apparition].est-visible {
+    @apply animate-apparition;
+}
+
+/* Pistes de circuit qui se dessinent. */
+[data-piste] .trace {
+    stroke-dasharray: var(--longueur, 600);
+    stroke-dashoffset: var(--longueur, 600);
+    transition: stroke-dashoffset 1.6s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+[data-piste].est-visible .trace {
+    stroke-dashoffset: 0;
+}
+
+/* Impulsions de données qui circulent le long d'une piste. */
+.impulsion {
+    stroke-dasharray: 14 386;
+    @apply animate-impulsion;
+}
+
+/* Transitions entre les pages (navigateurs compatibles). */
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root) {
+    animation: 240ms ease-in both sortie-page;
+}
+
+::view-transition-new(root) {
+    animation: 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both entree-page;
+}
+
+@keyframes sortie-page {
+    to {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes entree-page {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    [data-apparition] {
+        opacity: 1;
+        transform: none;
+    }
+
+    [data-piste] .trace {
+        stroke-dashoffset: 0;
+    }
 }

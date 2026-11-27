@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none">
+  <!-- Motif original « puces numériques » : pistes de circuit à angles de 45°, pastilles et broches. Décoratif. -->
+  <g stroke="#4f86d6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity=".55">
+    <path d="M0 40h46l18 18h52"/>
+    <path d="M240 40h-34l-14 14v36"/>
+    <path d="M120 0v24l14 14h30"/>
+    <path d="M0 150h30l20-20h44l14 14v40"/>
+    <path d="M240 168h-48l-16 16v56"/>
+    <path d="M70 240v-26l16-16h40"/>
+    <path d="M160 96h36l16 16v26"/>
+    <rect x="96" y="88" width="40" height="40" rx="5"/>
+    <path d="M104 88v-8M116 88v-8M128 88v-8M104 136v-8M116 136v-8M128 136v-8M96 98h-8M96 118h-8M144 98h-8M144 118h-8"/>
+  </g>
+  <g fill="#4f86d6" opacity=".55">
+    <circle cx="116" cy="58" r="3"/><circle cx="192" cy="90" r="3"/><circle cx="164" cy="38" r="3"/>
+    <circle cx="108" cy="184" r="3"/><circle cx="126" cy="198" r="3"/><circle cx="212" cy="138" r="3"/>
+  </g>
+</svg>

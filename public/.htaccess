@@ -1,3 +1,9 @@
+# Limites d'envoi pour les documents du portfolio (hébergements Apache + mod_php).
+<IfModule mod_php.c>
+    php_value upload_max_filesize 30M
+    php_value post_max_size 32M
+</IfModule>
+
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes
