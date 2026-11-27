@@ -266,6 +266,64 @@
     }
 }
 
+/* Mise en forme des articles de blog (Markdown converti en HTML). */
+.contenu-article {
+    @apply text-lg leading-8 text-slate-700 dark:text-slate-200;
+}
+
+.contenu-article > * + * {
+    @apply mt-6;
+}
+
+.contenu-article h2 {
+    @apply mt-14 font-titre text-2xl font-extrabold text-encre sm:text-3xl dark:text-white;
+}
+
+.contenu-article h3 {
+    @apply mt-10 font-titre text-xl font-extrabold text-encre dark:text-white;
+}
+
+.contenu-article a {
+    @apply font-semibold text-bleu-700 underline decoration-or-400 decoration-2 underline-offset-4 dark:text-or-300;
+}
+
+.contenu-article ul,
+.contenu-article ol {
+    @apply grid gap-2 pl-6;
+}
+
+.contenu-article ul {
+    @apply list-disc marker:text-gingembre-500;
+}
+
+.contenu-article ol {
+    @apply list-decimal marker:font-mono marker:text-bleu-600;
+}
+
+.contenu-article blockquote {
+    @apply border-l-4 border-or-400 bg-or-50 px-6 py-4 font-titre text-xl font-bold italic dark:bg-or-700/10;
+}
+
+.contenu-article code {
+    @apply rounded bg-bleu-50 px-1.5 py-0.5 font-mono text-[0.9em] text-bleu-800 dark:bg-bleu-900 dark:text-bleu-100;
+}
+
+.contenu-article pre {
+    @apply overflow-x-auto rounded-2xl bg-bleu-950 p-6 text-sm leading-7 text-bleu-100;
+}
+
+.contenu-article pre code {
+    @apply bg-transparent p-0 text-inherit;
+}
+
+.contenu-article img {
+    @apply rounded-2xl;
+}
+
+.contenu-article hr {
+    @apply my-12 border-slate-200 dark:border-white/10;
+}
+
 /* Apparition au défilement, pilotée par resources/js/app.js. */
 [data-apparition] {
     opacity: 0;
