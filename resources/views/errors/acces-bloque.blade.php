@@ -1,0 +1,1 @@
+<x-page-erreur code="403" titre="Accès bloqué." message="Une activité automatisée a été détectée depuis votre connexion. L’accès est suspendu temporairement. Si vous êtes une personne et pensez qu’il s’agit d’une erreur, écrivez à l’adresse indiquée sur mes réseaux." :retour="false" />

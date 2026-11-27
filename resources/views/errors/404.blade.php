@@ -1,0 +1,1 @@
+<x-page-erreur code="404" titre="Cette page n’existe pas (ou plus)." message="Le lien est peut-être incomplet, ou la page a été déplacée. Diagnostic : rien de grave, le reste du site fonctionne très bien." />
