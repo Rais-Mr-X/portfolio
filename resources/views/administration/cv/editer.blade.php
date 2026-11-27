@@ -1,1 +1,15 @@
-<x-administration.mise-en-page titre="Gestion du CV"><h1 class="text-3xl font-bold">CV</h1><form method="POST" enctype="multipart/form-data" action="{{ route('administration.cv.mettre-a-jour') }}" class="mt-8 max-w-xl rounded-2xl border border-slate-200 p-6 dark:border-slate-800">@csrf @method('PUT')<label class="block font-semibold">Nouveau fichier PDF<input class="mt-3 block w-full text-sm" type="file" name="cv" accept="application/pdf" required></label>@error('cv')<p class="mt-2 text-sm text-red-600">{{ $message }}</p>@enderror<button class="mt-6 rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white">Enregistrer le CV</button></form>@if($profil->cv)<a class="mt-5 inline-block font-semibold text-blue-700" href="{{ route('cv.telecharger') }}">Télécharger le CV actuel</a>@endif</x-administration.mise-en-page>
+<x-administration.mise-en-page titre="CV">
+    <h1 class="font-titre text-3xl font-extrabold">CV</h1>
+    <p class="mt-1 text-sm text-slate-500">Le bouton « Télécharger mon CV » apparaît sur la page À propos dès qu’un fichier est en ligne.</p>
+    <form method="POST" enctype="multipart/form-data" action="{{ route('administration.cv.mettre-a-jour') }}" class="carte mt-8 grid max-w-xl gap-5 p-8">
+        @csrf
+        @method('PUT')
+        <x-formulaire.champ nom="cv" libelle="Nouveau fichier PDF" type="file" accept="application/pdf" required />
+        <div class="flex flex-wrap items-center gap-4">
+            <button class="bouton-principal">Enregistrer le CV</button>
+            @if ($profil->cv)
+                <a class="text-sm font-semibold text-bleu-700 dark:text-or-300" href="{{ route('cv.telecharger') }}">Télécharger le CV actuel</a>
+            @endif
+        </div>
+    </form>
+</x-administration.mise-en-page>

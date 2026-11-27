@@ -17,7 +17,7 @@ class ExperienceController extends Controller
     {
         $recherche = request('recherche');
 
-        return view('administration.experiences.index', ['experiences' => Experience::when($recherche, fn ($q) => $q->where('poste', 'like', "%{$recherche}%")->orWhere('organisation', 'like', "%{$recherche}%"))->latest('date_debut')->paginate(10)->withQueryString()]);
+        return view('administration.experiences.index', ['experiences' => Experience::query()->when($recherche, fn ($requete) => $requete->where(fn ($sous) => $sous->where('poste', 'like', "%{$recherche}%")->orWhere('organisation', 'like', "%{$recherche}%")))->chronologiques()->paginate(10)->withQueryString()]);
     }
 
     /**
@@ -36,14 +36,6 @@ class ExperienceController extends Controller
         Experience::create($this->donnees($requete));
 
         return redirect()->route('administration.experiences.index')->with('succes', 'Expérience créée.');
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(Experience $experience)
-    {
-        //
     }
 
     /**
@@ -74,8 +66,15 @@ class ExperienceController extends Controller
         return back()->with('succes', 'Expérience supprimée.');
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function donnees(EnregistrerExperienceRequest $requete): array
     {
-        return [...$requete->validated(), 'en_cours' => $requete->boolean('en_cours'), 'date_fin' => $requete->boolean('en_cours') ? null : $requete->input('date_fin')];
+        return [
+            ...$requete->validated(),
+            'date_fin' => $requete->boolean('en_cours') ? null : $requete->input('date_fin'),
+            'ordre' => (int) $requete->input('ordre', 0),
+        ];
     }
 }

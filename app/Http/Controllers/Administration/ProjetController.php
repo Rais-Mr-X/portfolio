@@ -18,7 +18,7 @@ class ProjetController extends Controller
     {
         $recherche = request('recherche');
 
-        return view('administration.projets.index', ['projets' => Projet::when($recherche, fn ($q) => $q->where('titre', 'like', "%{$recherche}%"))->latest()->paginate(10)->withQueryString()]);
+        return view('administration.projets.index', ['projets' => Projet::query()->when($recherche, fn ($requete) => $requete->where('titre', 'like', "%{$recherche}%"))->orderBy('ordre')->paginate(10)->withQueryString()]);
     }
 
     /**
@@ -34,17 +34,10 @@ class ProjetController extends Controller
      */
     public function store(EnregistrerProjetRequest $requete): RedirectResponse
     {
-        Projet::create($this->donnees($requete));
+        $projet = Projet::create($this->donnees($requete));
+        $this->enregistrerGalerie($requete, $projet);
 
         return redirect()->route('administration.projets.index')->with('succes', 'Projet créé.');
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(Projet $projet)
-    {
-        //
     }
 
     /**
@@ -52,7 +45,7 @@ class ProjetController extends Controller
      */
     public function edit(Projet $projet): View
     {
-        return view('administration.projets.formulaire', compact('projet'));
+        return view('administration.projets.formulaire', ['projet' => $projet->load('images')]);
     }
 
     /**
@@ -61,6 +54,7 @@ class ProjetController extends Controller
     public function update(EnregistrerProjetRequest $requete, Projet $projet): RedirectResponse
     {
         $projet->update($this->donnees($requete, $projet));
+        $this->enregistrerGalerie($requete, $projet);
 
         return redirect()->route('administration.projets.index')->with('succes', 'Projet mis à jour.');
     }
@@ -70,25 +64,59 @@ class ProjetController extends Controller
      */
     public function destroy(Projet $projet): RedirectResponse
     {
-        if ($projet->image) {
+        if ($projet->image && ! str_starts_with($projet->image, 'images/')) {
             Storage::disk('public')->delete($projet->image);
-        } $projet->delete();
+        }
+
+        $projet->delete();
 
         return back()->with('succes', 'Projet supprimé.');
     }
 
+    /**
+     * Prépare les données validées : listes saisies ligne par ligne ou séparées par des virgules, image téléversée.
+     *
+     * @return array<string, mixed>
+     */
     private function donnees(EnregistrerProjetRequest $requete, ?Projet $projet = null): array
     {
-        $donnees = $requete->safe()->except('image', 'technologies');
-        $donnees['technologies'] = collect(explode(',', (string) $requete->input('technologies')))->map(fn ($tech) => trim($tech))->filter()->values()->all();
-        $donnees['mis_en_avant'] = $requete->boolean('mis_en_avant');
-        $donnees['publie'] = $requete->boolean('publie');
+        $donnees = $requete->safe()->except(['image', 'technologies', 'fonctionnalites', 'galerie', 'legendes']);
+        $donnees['technologies'] = $this->liste((string) $requete->input('technologies'), ',');
+        $donnees['fonctionnalites'] = $this->liste((string) $requete->input('fonctionnalites'), "\n");
+        $donnees['ordre'] = (int) $requete->input('ordre', 0);
+
         if ($requete->hasFile('image')) {
-            if ($projet?->image) {
+            if ($projet?->image && ! str_starts_with($projet->image, 'images/')) {
                 Storage::disk('public')->delete($projet->image);
-            } $donnees['image'] = $requete->file('image')->store('projets', 'public');
+            }
+
+            $donnees['image'] = $requete->file('image')->store('projets', 'public');
         }
 
-return $donnees;
+        return $donnees;
+    }
+
+    /**
+     * Ajoute les nouvelles photos du projet et met à jour les légendes existantes.
+     */
+    private function enregistrerGalerie(EnregistrerProjetRequest $requete, Projet $projet): void
+    {
+        foreach ((array) $requete->input('legendes', []) as $identifiant => $legende) {
+            $projet->images()->whereKey($identifiant)->update(['legende' => $legende]);
+        }
+
+        $ordre = (int) $projet->images()->max('ordre');
+
+        foreach ($requete->file('galerie', []) as $fichier) {
+            $projet->images()->create(['chemin' => $fichier->store('projets/galerie', 'public'), 'ordre' => ++$ordre]);
+        }
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    private function liste(string $texte, string $separateur): array
+    {
+        return collect(explode($separateur, $texte))->map(fn (string $element): string => trim($element))->filter()->values()->all();
     }
 }

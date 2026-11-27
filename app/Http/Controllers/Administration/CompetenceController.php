@@ -39,14 +39,6 @@ class CompetenceController extends Controller
     }
 
     /**
-     * Display the specified resource.
-     */
-    public function show(Competence $competence)
-    {
-        //
-    }
-
-    /**
      * Show the form for editing the specified resource.
      */
     public function edit(Competence $competence): View
@@ -74,8 +66,11 @@ class CompetenceController extends Controller
         return back()->with('succes', 'Compétence supprimée.');
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function donnees(EnregistrerCompetenceRequest $requete): array
     {
-        return [...$requete->validated(), 'active' => $requete->boolean('active')];
+        return [...$requete->validated(), 'ordre' => (int) $requete->input('ordre', 0)];
     }
 }

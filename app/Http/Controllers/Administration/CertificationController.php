@@ -17,7 +17,7 @@ class CertificationController extends Controller
     {
         $recherche = request('recherche');
 
-        return view('administration.certifications.index', ['certifications' => Certification::when($recherche, fn ($q) => $q->where('titre', 'like', "%{$recherche}%"))->latest('date_obtention')->paginate(10)->withQueryString()]);
+        return view('administration.certifications.index', ['certifications' => Certification::when($recherche, fn ($q) => $q->where('titre', 'like', "%{$recherche}%"))->orderBy('ordre')->paginate(10)->withQueryString()]);
     }
 
     /**
@@ -33,17 +33,9 @@ class CertificationController extends Controller
      */
     public function store(EnregistrerCertificationRequest $requete): RedirectResponse
     {
-        Certification::create($requete->validated());
+        Certification::create([...$requete->validated(), 'ordre' => (int) $requete->input('ordre', 0)]);
 
         return redirect()->route('administration.certifications.index')->with('succes', 'Certification créée.');
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(Certification $certification)
-    {
-        //
     }
 
     /**
@@ -59,7 +51,7 @@ class CertificationController extends Controller
      */
     public function update(EnregistrerCertificationRequest $requete, Certification $certification): RedirectResponse
     {
-        $certification->update($requete->validated());
+        $certification->update([...$requete->validated(), 'ordre' => (int) $requete->input('ordre', 0)]);
 
         return redirect()->route('administration.certifications.index')->with('succes', 'Certification mise à jour.');
     }
