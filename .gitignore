@@ -25,3 +25,7 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Documents personnels et sources de travail : jamais versionnés ni déployés.
+/inspirations
+/mes photos
