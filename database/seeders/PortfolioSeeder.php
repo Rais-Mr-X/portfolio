@@ -13,6 +13,7 @@ use App\Models\Competence;
 use App\Models\ConfigurationPortfolio;
 use App\Models\ElementPage;
 use App\Models\Experience;
+use App\Models\Outil;
 use App\Models\Projet;
 use App\Models\ReseauSocial;
 use App\Models\Service;
@@ -40,6 +41,29 @@ class PortfolioSeeder extends Seeder
         $this->distinctions();
         $this->services();
         $this->elementsPage();
+        $this->outils();
+    }
+
+    /**
+     * Outils cités dans le profil et le dossier professionnel du propriétaire.
+     */
+    private function outils(): void
+    {
+        $outils = [
+            ['Visual Studio Code', 'Développement', 'Éditeur principal pour le PHP, le JavaScript et la documentation.', 'https://code.visualstudio.com'],
+            ['Git & GitHub', 'Développement', 'Versionnement du code, historique et collaboration.', 'https://github.com'],
+            ['Composer', 'Développement', 'Gestion des dépendances PHP.', 'https://getcomposer.org'],
+            ['Postman / Insomnia', 'Développement', 'Tester et documenter les API.', 'https://www.postman.com'],
+            ['StarUML', 'Conception & modélisation', 'Diagrammes UML : cas d’utilisation, séquences, classes.', 'https://staruml.io'],
+            ['DBeaver', 'Bases de données', 'Explorer, requêter et modéliser les bases MySQL.', 'https://dbeaver.io'],
+            ['Laragon', 'Environnement & serveurs', 'Environnement de développement PHP local sous Windows.', 'https://laragon.org'],
+            ['XAMPP', 'Environnement & serveurs', 'Serveur local Apache, PHP et MySQL.', 'https://www.apachefriends.org'],
+            ['VMware', 'Environnement & serveurs', 'Machines virtuelles pour tester systèmes et serveurs.', 'https://www.vmware.com'],
+        ];
+
+        foreach ($outils as $ordre => [$nom, $categorie, $usage, $lien]) {
+            Outil::query()->firstOrCreate(['nom' => $nom], ['categorie' => $categorie, 'usage' => $usage, 'lien' => $lien, 'actif' => true, 'ordre' => $ordre]);
+        }
     }
 
     private function profil(): void
