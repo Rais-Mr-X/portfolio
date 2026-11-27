@@ -30,6 +30,8 @@ class DoubleAuthentification
             'code' => Hash::make($code),
             'expire_le' => now()->addMinutes(self::MINUTES_DE_VALIDITE)->getTimestamp(),
             'essais' => 0,
+            // En local uniquement : le code est aussi affiché à l'écran (jamais en production).
+            'code_local' => app()->isLocal() ? $code : null,
         ]);
 
         Notification::route('mail', PresencePublique::donnees()['profil']->adresseSecurite())
@@ -69,6 +71,14 @@ class DoubleAuthentification
     public function essaisRestants(Request $requete): int
     {
         return max(0, self::ESSAIS_MAXIMUM - (int) $requete->session()->get(self::CLE_SESSION.'.essais', 0));
+    }
+
+    /**
+     * Code en clair, disponible seulement en environnement local pour faciliter le développement.
+     */
+    public function codeLocal(Request $requete): ?string
+    {
+        return app()->isLocal() ? $requete->session()->get(self::CLE_SESSION.'.code_local') : null;
     }
 
     public function abandonner(Request $requete): void

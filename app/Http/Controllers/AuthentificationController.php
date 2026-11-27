@@ -67,7 +67,10 @@ class AuthentificationController extends Controller
             return to_route('connexion');
         }
 
-        return view('auth.verification', ['essaisRestants' => $this->doubleAuthentification->essaisRestants($requete)]);
+        return view('auth.verification', [
+            'essaisRestants' => $this->doubleAuthentification->essaisRestants($requete),
+            'codeLocal' => $this->doubleAuthentification->codeLocal($requete),
+        ]);
     }
 
     public function verifier(Request $requete): RedirectResponse

@@ -9,6 +9,12 @@
                 <p class="mt-3 leading-7 text-slate-600 dark:text-slate-300">Un code à 6 chiffres vient d’être envoyé à votre adresse de sécurité. Il expire dans {{ \App\Services\DoubleAuthentification::MINUTES_DE_VALIDITE }} minutes.</p>
             </div>
 
+            @if ($codeLocal)
+                <p class="rounded-xl border border-or-300 bg-or-50 p-4 text-sm text-or-700 dark:bg-or-700/15 dark:text-or-200">Mode local : votre code est <strong class="font-mono text-base">{{ $codeLocal }}</strong>. Ce raccourci n’existe pas en production.</p>
+            @endif
+
+            <p class="text-xs leading-5 text-slate-500">Rien reçu ? Avec Gmail, un e-mail envoyé à soi-même arrive souvent dans « Messages envoyés » : vérifiez ce dossier et vos spams.</p>
+
             <label class="grid gap-2">
                 <span class="text-sm font-semibold">Code de vérification</span>
                 <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required autofocus class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3.5 text-center font-mono text-3xl tracking-[0.5em] outline-none focus:border-bleu-500 focus:ring-2 focus:ring-bleu-500/20 dark:border-white/15 dark:bg-white/5">
