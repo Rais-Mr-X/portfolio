@@ -274,12 +274,14 @@
                 @foreach ($reflexions as $index => $reflexion)
                     <figure class="carte-interactive group" data-apparition data-delai="{{ $index * 100 }}">
                         @if ($reflexion->url_image)
-                            <img src="{{ $reflexion->url_image }}" alt="" class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
+                            <img src="{{ $reflexion->url_image }}" alt="{{ $reflexion->titre }}" class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
                         @endif
                         <figcaption class="p-6">
-                            <p class="font-titre text-lg leading-7 font-bold">« {{ $reflexion->titre }} »</p>
+                            @if (! $reflexion->url_image || ! $reflexion->texte)
+                                <p class="font-titre text-lg leading-7 font-bold">« {{ $reflexion->titre }} »</p>
+                            @endif
                             @if ($reflexion->texte)
-                                <p class="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">{{ $reflexion->texte }}</p>
+                                <p @class(['leading-7 text-slate-600 dark:text-slate-300', 'mt-3 text-sm' => ! $reflexion->url_image])>{{ $reflexion->texte }}</p>
                             @endif
                         </figcaption>
                     </figure>

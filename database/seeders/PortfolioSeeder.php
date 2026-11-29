@@ -514,9 +514,9 @@ class PortfolioSeeder extends Seeder
                 ['titre' => 'Événements', 'texte' => 'Billetterie, invitations et contrôle des accès.'],
             ]],
             [GroupeElementPage::Reflexion, [
-                ['titre' => 'Derrière un bouton, c’est tout un système.', 'image' => 'images/portfolio/post-bouton-systeme.webp'],
-                ['titre' => 'Le code généré en 5 minutes peut devenir la dette technique des 5 prochaines années.', 'image' => 'images/portfolio/post-dette-technique.webp'],
-                ['titre' => 'Un développeur est celui qui écrit du code… pas seulement !', 'image' => 'images/portfolio/post-developpeur.webp'],
+                ['titre' => 'Derrière un bouton, c’est tout un système.', 'texte' => 'Un simple clic déclenche une chaîne entière : des données vérifiées, enregistrées, sécurisées puis transmises à la bonne personne. C’est cette partie invisible que je conçois avec soin.', 'image' => 'images/portfolio/post-bouton-systeme.webp'],
+                ['titre' => 'Le code généré en 5 minutes peut devenir la dette technique des 5 prochaines années.', 'texte' => 'Aller vite au départ coûte souvent cher ensuite. Je préfère un code lisible, testé et documenté, que l’on peut faire évoluer sans tout reconstruire.', 'image' => 'images/portfolio/post-dette-technique.webp'],
+                ['titre' => 'Un développeur est celui qui écrit du code… pas seulement !', 'texte' => 'Avant la première ligne de code, il y a l’écoute, la compréhension du métier et l’analyse du besoin. Le code n’est que la dernière étape de la solution.', 'image' => 'images/portfolio/post-developpeur.webp'],
             ]],
             [GroupeElementPage::Galerie, [
                 ['titre' => 'Remise de mon diplôme de licence, EIFI', 'image' => 'images/portfolio/remise-diplome.webp'],
