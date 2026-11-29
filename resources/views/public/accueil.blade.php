@@ -268,7 +268,7 @@
         <section class="conteneur py-24 md:py-32">
             <div class="max-w-3xl">
                 <p class="surtitre" data-apparition>06 · Je partage</p>
-                <h2 class="titre-section mt-5" data-apparition>Expliquer la technologie autrement.</h2>
+                <h2 class="titre-section mt-5" data-apparition>Ce que le code ne montre pas.</h2>
             </div>
             <div class="mt-14 grid gap-6 md:grid-cols-3">
                 @foreach ($reflexions as $index => $reflexion)
