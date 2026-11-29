@@ -1,7 +1,7 @@
 <x-administration.mise-en-page titre="Profil & accueil">
     <h1 class="font-titre text-3xl font-extrabold">Profil & accueil</h1>
     <p class="mt-1 text-sm text-slate-500">Ces informations alimentent l’accueil, la page À propos, le pied de page et le référencement.</p>
-    <form class="mt-8 grid max-w-3xl gap-10" method="POST" enctype="multipart/form-data" action="{{ route('administration.profil.mettre-a-jour') }}">
+    <form class="mt-8 grid gap-10" method="POST" enctype="multipart/form-data" action="{{ route('administration.profil.mettre-a-jour') }}">
         @csrf
         @method('PUT')
         <fieldset class="grid gap-5">

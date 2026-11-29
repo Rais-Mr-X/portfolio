@@ -53,7 +53,7 @@
             <x-motif.fond-circuit class="absolute -top-10 -right-20 w-[640px] text-bleu-800" />
             <div class="conteneur relative">
                 <p class="surtitre text-or-300" data-apparition>En images</p>
-                <h2 class="titre-section mt-5 max-w-4xl" data-apparition>Des projets, des événements tech et beaucoup d’apprentissage.</h2>
+                <h2 class="titre-section mt-5" data-apparition>Des projets, des événements tech et beaucoup d’apprentissage.</h2>
                 <div class="mt-12 grid grid-flow-row-dense auto-rows-[230px] grid-cols-2 gap-4 md:grid-cols-4">
                     @foreach ($galerie as $index => $photo)
                         <figure @class(['group relative overflow-hidden rounded-3xl', 'row-span-2' => in_array($index % 7, [0, 4]), 'col-span-2' => $index % 7 === 1]) data-apparition data-delai="{{ ($index % 4) * 80 }}">
@@ -70,7 +70,7 @@
     @if ($engagements->isNotEmpty())
         <section class="conteneur py-24">
             <p class="surtitre" data-apparition>Ma façon de travailler</p>
-            <h2 class="titre-section mt-5 max-w-3xl" data-apparition>Ce sur quoi vous pouvez compter.</h2>
+            <h2 class="titre-section mt-5" data-apparition>Ce sur quoi vous pouvez compter.</h2>
             <div class="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
                 @foreach ($engagements as $index => $engagement)
                     <article class="carte-puce px-7 py-8" data-apparition data-delai="{{ $index * 90 }}">
@@ -127,7 +127,7 @@
     @if ($reflexions->isNotEmpty())
         <section class="conteneur py-24">
             <p class="surtitre" data-apparition>Mes convictions</p>
-            <h2 class="titre-section mt-5 max-w-3xl" data-apparition>Trois phrases que je publie, et que j’applique à chaque projet.</h2>
+            <h2 class="titre-section mt-5" data-apparition>Trois phrases que je publie, et que j’applique à chaque projet.</h2>
             <div class="mt-12 grid gap-6 md:grid-cols-3">
                 @foreach ($reflexions as $index => $reflexion)
                     <blockquote class="carte flex flex-col p-8" data-apparition data-delai="{{ $index * 90 }}">

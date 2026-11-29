@@ -1,6 +1,6 @@
 <x-administration.mise-en-page :titre="$document->exists ? 'Modifier le document' : 'Nouveau document'">
     <h1 class="font-titre text-3xl font-extrabold">{{ $document->exists ? 'Modifier le document' : 'Nouveau document' }}</h1>
-    <form class="mt-8 grid max-w-2xl gap-5" method="POST" enctype="multipart/form-data" action="{{ $document->exists ? route('administration.documents.update', $document) : route('administration.documents.store') }}">
+    <form class="mt-8 grid gap-5" method="POST" enctype="multipart/form-data" action="{{ $document->exists ? route('administration.documents.update', $document) : route('administration.documents.store') }}">
         @csrf
         @if ($document->exists)
             @method('PUT')

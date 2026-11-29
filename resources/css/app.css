@@ -147,9 +147,9 @@
 }
 
 @layer components {
-    /* Toute la largeur utile de l'écran, avec des marges qui grandissent avec lui. */
+    /* Toute la largeur de l’écran, avec des marges qui grandissent avec lui. */
     .conteneur {
-        @apply mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-12 xl:px-16;
+        @apply w-full px-5 sm:px-8 lg:px-12 xl:px-16;
     }
 
     .surtitre {

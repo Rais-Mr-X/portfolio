@@ -1,6 +1,6 @@
 <x-administration.mise-en-page titre="Mot de passe">
     <h1 class="font-titre text-3xl font-extrabold">Mot de passe</h1>
-    <form class="carte mt-8 grid max-w-xl gap-5 p-8" method="POST" action="{{ route('administration.mot-de-passe.mettre-a-jour') }}">
+    <form class="carte mt-8 grid gap-5 p-8" method="POST" action="{{ route('administration.mot-de-passe.mettre-a-jour') }}">
         @csrf
         @method('PUT')
         <x-formulaire.champ nom="mot_de_passe_actuel" libelle="Mot de passe actuel" type="password" autocomplete="current-password" required />

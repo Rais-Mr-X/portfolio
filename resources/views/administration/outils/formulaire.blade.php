@@ -1,6 +1,6 @@
 <x-administration.mise-en-page :titre="$outil->exists ? 'Modifier l’outil' : 'Nouvel outil'">
     <h1 class="font-titre text-3xl font-extrabold">{{ $outil->exists ? 'Modifier l’outil' : 'Nouvel outil' }}</h1>
-    <form class="mt-8 grid max-w-xl gap-5" method="POST" action="{{ $outil->exists ? route('administration.outils.update', $outil) : route('administration.outils.store') }}">
+    <form class="mt-8 grid gap-5" method="POST" action="{{ $outil->exists ? route('administration.outils.update', $outil) : route('administration.outils.store') }}">
         @csrf
         @if ($outil->exists)
             @method('PUT')

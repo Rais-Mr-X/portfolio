@@ -1,6 +1,6 @@
 <x-administration.mise-en-page :titre="$certification->exists ? 'Modifier' : 'Nouvelle formation ou distinction'">
     <h1 class="font-titre text-3xl font-bold">{{ $certification->exists ? 'Modifier' : 'Nouvelle formation ou distinction' }}</h1>
-    <form class="mt-8 grid max-w-2xl gap-5" method="POST" action="{{ $certification->exists ? route('administration.certifications.update', $certification) : route('administration.certifications.store') }}">
+    <form class="mt-8 grid gap-5" method="POST" action="{{ $certification->exists ? route('administration.certifications.update', $certification) : route('administration.certifications.store') }}">
         @csrf
         @if ($certification->exists)
             @method('PUT')

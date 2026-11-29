@@ -1,6 +1,6 @@
 <x-administration.mise-en-page :titre="$experience->exists ? 'Modifier l’étape' : 'Nouvelle étape du parcours'">
     <h1 class="font-titre text-3xl font-bold">{{ $experience->exists ? 'Modifier l’étape' : 'Nouvelle étape du parcours' }}</h1>
-    <form class="mt-8 grid max-w-2xl gap-5" method="POST" action="{{ $experience->exists ? route('administration.experiences.update', $experience) : route('administration.experiences.store') }}">
+    <form class="mt-8 grid gap-5" method="POST" action="{{ $experience->exists ? route('administration.experiences.update', $experience) : route('administration.experiences.store') }}">
         @csrf
         @if ($experience->exists)
             @method('PUT')

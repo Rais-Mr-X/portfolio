@@ -33,7 +33,7 @@
                     <x-icone nom="fleche" class="size-4 rotate-180" /> Tous les projets
                 </a>
                 <div class="mt-10 flex flex-wrap gap-2"><x-badge-projet :projet="$projet" /></div>
-                <h1 class="mt-5 max-w-5xl text-4xl leading-[1.05] font-extrabold tracking-tight sm:text-5xl xl:text-7xl">{{ $projet->titre }}</h1>
+                <h1 class="mt-5 text-4xl leading-[1.05] font-extrabold tracking-tight sm:text-5xl xl:text-7xl">{{ $projet->titre }}</h1>
                 <p class="mt-6 max-w-3xl text-xl leading-8 text-slate-600 dark:text-slate-300">{{ $projet->extrait }}</p>
 
                 @if ($projet->lien_projet || $projet->lien_depot)

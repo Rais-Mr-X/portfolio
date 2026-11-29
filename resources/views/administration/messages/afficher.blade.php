@@ -1,6 +1,6 @@
 <x-administration.mise-en-page :titre="'Message de '.$message->nom">
     <a href="{{ route('administration.messages.index') }}" class="text-sm font-semibold text-bleu-700 dark:text-or-300">← Tous les messages</a>
-    <article class="carte mt-6 max-w-3xl p-8">
+    <article class="carte mt-6 p-8">
         <p class="font-mono text-xs text-slate-500">{{ $message->created_at->translatedFormat('l d F Y, H:i') }}</p>
         <h1 class="mt-2 font-titre text-2xl font-extrabold">{{ $message->sujet }}</h1>
         <dl class="mt-6 grid gap-3 text-sm sm:grid-cols-2">

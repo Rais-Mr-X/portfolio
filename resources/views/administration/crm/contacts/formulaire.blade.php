@@ -1,6 +1,6 @@
 <x-administration.mise-en-page :titre="$contact->exists ? 'Modifier le contact' : 'Nouveau contact'">
     <h1 class="font-titre text-3xl font-extrabold">{{ $contact->exists ? 'Modifier le contact' : 'Nouveau contact' }}</h1>
-    <form class="mt-8 grid max-w-2xl gap-5" method="POST" action="{{ $contact->exists ? route('administration.contacts.update', $contact) : route('administration.contacts.store') }}">
+    <form class="mt-8 grid gap-5" method="POST" action="{{ $contact->exists ? route('administration.contacts.update', $contact) : route('administration.contacts.store') }}">
         @csrf
         @if ($contact->exists)
             @method('PUT')

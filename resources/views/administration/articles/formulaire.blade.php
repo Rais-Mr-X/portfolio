@@ -1,6 +1,6 @@
 <x-administration.mise-en-page :titre="$article->exists ? 'Modifier l’article' : 'Nouvel article'">
     <h1 class="font-titre text-3xl font-extrabold">{{ $article->exists ? 'Modifier l’article' : 'Nouvel article' }}</h1>
-    <form class="mt-8 grid max-w-4xl gap-5" method="POST" enctype="multipart/form-data" action="{{ $article->exists ? route('administration.articles.update', $article) : route('administration.articles.store') }}">
+    <form class="mt-8 grid gap-5" method="POST" enctype="multipart/form-data" action="{{ $article->exists ? route('administration.articles.update', $article) : route('administration.articles.store') }}">
         @csrf
         @if ($article->exists)
             @method('PUT')

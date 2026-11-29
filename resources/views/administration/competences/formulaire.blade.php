@@ -1,6 +1,6 @@
 <x-administration.mise-en-page :titre="$competence->exists ? 'Modifier la compétence' : 'Nouvelle compétence'">
     <h1 class="font-titre text-3xl font-bold">{{ $competence->exists ? 'Modifier la compétence' : 'Nouvelle compétence' }}</h1>
-    <form class="mt-8 grid max-w-xl gap-5" method="POST" action="{{ $competence->exists ? route('administration.competences.update', $competence) : route('administration.competences.store') }}">
+    <form class="mt-8 grid gap-5" method="POST" action="{{ $competence->exists ? route('administration.competences.update', $competence) : route('administration.competences.store') }}">
         @csrf
         @if ($competence->exists)
             @method('PUT')

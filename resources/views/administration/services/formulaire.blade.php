@@ -4,7 +4,7 @@
 
 <x-administration.mise-en-page :titre="$service->exists ? 'Modifier le service' : 'Nouveau service'">
     <h1 class="font-titre text-3xl font-extrabold">{{ $service->exists ? 'Modifier le service' : 'Nouveau service' }}</h1>
-    <form class="mt-8 grid max-w-3xl gap-6" method="POST" action="{{ $service->exists ? route('administration.services.update', $service) : route('administration.services.store') }}">
+    <form class="mt-8 grid gap-6" method="POST" action="{{ $service->exists ? route('administration.services.update', $service) : route('administration.services.store') }}">
         @csrf
         @if ($service->exists)
             @method('PUT')

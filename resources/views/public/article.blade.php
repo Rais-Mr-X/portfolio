@@ -20,7 +20,7 @@
     <article>
         <header class="relative overflow-hidden border-b border-slate-200 bg-white dark:border-white/10 dark:bg-bleu-950/40">
             <div class="texture-points absolute inset-0 opacity-60 dark:opacity-30" aria-hidden="true"></div>
-            <div class="conteneur relative max-w-5xl py-14 md:py-20">
+            <div class="conteneur relative py-14 md:py-20">
                 <a href="{{ route('blog.index') }}" class="inline-flex items-center gap-2 text-sm font-semibold text-bleu-700 dark:text-or-300"><x-icone nom="fleche" class="size-4 rotate-180" /> Tous les articles</a>
                 <p class="mt-10 font-mono text-xs tracking-wider text-bleu-600 uppercase dark:text-or-300">{{ $article->categorie }} · {{ $article->publie_le->translatedFormat('d F Y') }} · {{ $article->minutesDeLecture() }} min de lecture</p>
                 <h1 class="mt-4 text-4xl leading-[1.08] font-extrabold tracking-tight sm:text-5xl xl:text-6xl">{{ $article->titre }}</h1>
@@ -32,13 +32,13 @@
             </div>
         </header>
 
-        <div class="conteneur max-w-5xl py-14 md:py-20">
+        <div class="conteneur py-14 md:py-20">
             @if ($article->url_couverture)
                 <img src="{{ $article->url_couverture }}" alt="" class="mb-14 w-full rounded-3xl">
             @endif
-            <div class="contenu-article mx-auto max-w-3xl">{{ $article->contenuHtml() }}</div>
+            <div class="contenu-article">{{ $article->contenuHtml() }}</div>
 
-            <aside class="mx-auto mt-16 flex max-w-3xl flex-wrap items-center justify-between gap-6 rounded-3xl border border-gingembre-200 bg-gingembre-50 p-7 dark:border-gingembre-700/40 dark:bg-gingembre-700/10">
+            <aside class="mt-16 flex flex-wrap items-center justify-between gap-6 rounded-3xl border border-gingembre-200 bg-gingembre-50 p-7 dark:border-gingembre-700/40 dark:bg-gingembre-700/10">
                 <div class="flex items-center gap-4">
                     <x-motif.gingembre class="h-8 shrink-0" />
                     <p class="font-titre text-lg font-extrabold">Ce sujet vous parle pour votre organisation&nbsp;?</p>

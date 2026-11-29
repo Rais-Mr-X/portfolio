@@ -1,6 +1,6 @@
 <x-administration.mise-en-page :titre="$reseau->exists ? 'Modifier le réseau' : 'Nouveau réseau'">
     <h1 class="font-titre text-3xl font-extrabold">{{ $reseau->exists ? 'Modifier le réseau' : 'Nouveau réseau' }}</h1>
-    <form class="mt-8 grid max-w-xl gap-5" method="POST" action="{{ $reseau->exists ? route('administration.reseaux.update', $reseau) : route('administration.reseaux.store') }}">
+    <form class="mt-8 grid gap-5" method="POST" action="{{ $reseau->exists ? route('administration.reseaux.update', $reseau) : route('administration.reseaux.store') }}">
         @csrf
         @if ($reseau->exists)
             @method('PUT')

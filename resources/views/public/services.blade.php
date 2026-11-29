@@ -56,7 +56,7 @@
             <div class="texture-circuit absolute inset-0 opacity-[0.08]" aria-hidden="true"></div>
             <div class="conteneur relative">
                 <p class="surtitre text-or-300" data-apparition>Comment se déroule une prestation</p>
-                <h2 class="titre-section mt-5 max-w-3xl" data-apparition>Un circuit clair, du besoin à la livraison.</h2>
+                <h2 class="titre-section mt-5" data-apparition>Un circuit clair, du besoin à la livraison.</h2>
                 <ol class="mt-14 grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 md:grid-cols-2 xl:grid-cols-4">
                     @foreach ($methode as $index => $etape)
                         <li class="bg-bleu-950 p-8" data-apparition data-delai="{{ $index * 90 }}">

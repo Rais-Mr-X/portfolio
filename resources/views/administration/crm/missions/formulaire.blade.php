@@ -1,6 +1,6 @@
 <x-administration.mise-en-page :titre="$mission->exists ? 'Modifier la mission' : 'Nouvelle mission'">
     <h1 class="font-titre text-3xl font-extrabold">{{ $mission->exists ? 'Modifier la mission' : 'Nouvelle mission' }}</h1>
-    <form class="mt-8 grid max-w-3xl gap-5" method="POST" action="{{ $mission->exists ? route('administration.missions.update', $mission) : route('administration.missions.store') }}">
+    <form class="mt-8 grid gap-5" method="POST" action="{{ $mission->exists ? route('administration.missions.update', $mission) : route('administration.missions.store') }}">
         @csrf
         @if ($mission->exists)
             @method('PUT')
