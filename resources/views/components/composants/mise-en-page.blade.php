@@ -1,6 +1,6 @@
 @props([
-    'titre' => 'Israël Mukadi — Développeur de solutions numériques',
-    'description' => 'Développeur web basé à Kinshasa. Je transforme des problèmes métier en solutions numériques : applications web, systèmes de gestion et digitalisation des processus.',
+    'titre' => 'Israël Mukadi — Software Engineer',
+    'description' => 'Software Engineer basé à Kinshasa. Je transforme des problèmes métier en solutions numériques : applications web, systèmes de gestion et digitalisation des processus.',
     'image' => asset('images/portfolio/portrait-studio.webp'),
     'indexable' => true,
 ])

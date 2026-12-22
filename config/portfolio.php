@@ -11,7 +11,7 @@ return [
 
     'nom' => 'Israël Mukadi',
 
-    'titre' => 'Développeur de solutions numériques',
+    'titre' => 'Software Engineer',
 
     'signature' => 'Diagnostiquer. Concevoir. Développer.',
 

@@ -1,6 +1,6 @@
-<x-site.mise-en-page titre="Services & tarifs" description="Applications web, systèmes de gestion, digitalisation des processus, sites web et maintenance : services et tarifs indicatifs.">
+<x-site.mise-en-page titre="Services & tarifs" description="Applications web, systèmes de gestion, sites web, mise en ligne, maintenance, community management et rédaction web : services et tarifs indicatifs.">
     <x-entete-page surtitre="Services & tarifs" titre="Le bon traitement pour votre organisation.">
-        Je ne vends pas de la technologie pour la technologie. Je pars de votre réalité, puis je propose la réponse la plus simple qui règle vraiment le problème.
+        Je ne vends pas de la technologie pour la technologie. Je pars de votre réalité, puis je propose la réponse la plus simple qui règle vraiment le problème : le code d’abord, et la communication qui le fait connaître.
         <x-slot:actions>
             <a href="{{ route('contact') }}" class="bouton-principal">Demander un diagnostic</a>
             <a href="#conditions" class="bouton-contour">Conditions</a>
@@ -30,7 +30,7 @@
                         </div>
 
                         @if ($service->formules)
-                            <div class="grid gap-5 md:grid-cols-3">
+                            <div class="grid gap-5 md:grid-cols-2">
                                 @foreach ($service->formules as $rang => $formule)
                                     <div @class([
                                         'carte-puce flex flex-col p-7',

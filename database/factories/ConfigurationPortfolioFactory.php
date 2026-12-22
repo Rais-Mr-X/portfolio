@@ -19,7 +19,7 @@ class ConfigurationPortfolioFactory extends Factory
     {
         return [
             'nom_complet' => 'Israël Mukadi',
-            'titre_professionnel' => 'Développeur de solutions numériques',
+            'titre_professionnel' => 'Software Engineer',
             'signature' => 'Diagnostiquer. Concevoir. Développer.',
             'biographie_courte' => fake()->sentence(15),
             'biographie_complete' => fake()->paragraphs(2, true),

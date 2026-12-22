@@ -16,7 +16,7 @@ class AccueilController extends Controller
     {
         return view('public.accueil', [
             'projets' => Projet::publies()->ordonnes()->take(3)->get(),
-            'services' => Service::actifs()->get(),
+            'services' => Service::actifs()->take(4)->get(),
             'symptomes' => ElementPage::duGroupe(GroupeElementPage::Symptome),
             'methode' => ElementPage::duGroupe(GroupeElementPage::Methode),
             'domaines' => ElementPage::duGroupe(GroupeElementPage::Domaine),

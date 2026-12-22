@@ -40,6 +40,7 @@ class PortfolioSeeder extends Seeder
         $this->parcours();
         $this->distinctions();
         $this->services();
+        $this->refonteDecembre2026();
         $this->elementsPage();
         $this->outils();
     }
@@ -70,13 +71,13 @@ class PortfolioSeeder extends Seeder
     {
         ConfigurationPortfolio::query()->firstOrCreate(['id' => 1], [
             'nom_complet' => 'Israël Mukadi',
-            'titre_professionnel' => 'Développeur de solutions numériques',
+            'titre_professionnel' => 'Software Engineer',
             'signature' => 'Diagnostiquer. Concevoir. Développer.',
             'accroche' => 'Je transforme les problèmes métier en solutions numériques.',
             'sous_accroche' => 'Beaucoup d’organisations perdent du temps avec des procédures manuelles et des informations dispersées. Je conçois des applications web et des systèmes de gestion qui simplifient leur fonctionnement, en partant toujours du problème, jamais de la technologie.',
-            'biographie_courte' => 'Développeur web basé à Kinshasa. Je transforme des problèmes réels en solutions numériques : applications web, systèmes de gestion et digitalisation des processus. Je construis, j’apprends et je partage.',
+            'biographie_courte' => 'Software Engineer basé à Kinshasa. Je transforme des problèmes réels en solutions numériques : applications web, systèmes de gestion et digitalisation des processus. Je construis, j’apprends et je partage.',
             'biographie_complete' => implode("\n\n", [
-                'Je suis développeur web, diplômé d’une licence en Analyse et Programmation à l’École Informatique des Finances (EIFI), et actuellement en Master 1 d’informatique de gestion, orientation architecture logicielle.',
+                'Je suis Software Engineer, diplômé d’une licence en Analyse et Programmation à l’École Informatique des Finances (EIFI), et actuellement en Master 1 d’informatique de gestion, orientation architecture logicielle.',
                 'Ce qui m’intéresse, ce n’est pas seulement d’écrire du code. C’est de comprendre pourquoi une organisation perd du temps (procédures manuelles, fichiers Excel dispersés, registres papier, informations introuvables), puis de concevoir l’outil qui règle vraiment ce problème.',
                 'Je travaille principalement en PHP et MySQL, avec une attention particulière à la conception : analyse des besoins, modélisation, architecture MVC, sécurité et documentation. J’explore en parallèle Laravel, Node.js, les applications temps réel et la blockchain, sans prétendre tout maîtriser au même niveau.',
                 'Je suis au début de mon parcours professionnel, mais je construis sérieusement : chaque projet présenté ici indique son statut réel. Et je partage ce que j’apprends, parce que la technologie n’a de valeur que si elle devient accessible.',
@@ -425,62 +426,184 @@ class PortfolioSeeder extends Seeder
         }
     }
 
+    /**
+     * Catalogue de prestations (refonte de décembre 2026).
+     *
+     * Le développement passe en premier ; la communication digitale et la rédaction web
+     * viennent en complément ; pas de publicité payante (SEA) pour l’instant.
+     * Quatre niveaux : Starter, Business, Premium et Sur mesure. Aucun prix n’est inventé :
+     * les montants inconnus restent « Sur devis » et se fixent dans l’administration.
+     */
     private function services(): void
     {
-        $services = [
+        foreach ($this->catalogueServices() as $ordre => $service) {
+            Service::query()->firstOrCreate(['slug' => Str::slug($service['titre'])], [...$service, 'actif' => true, 'ordre' => $ordre]);
+        }
+    }
+
+    /**
+     * @return list<array{domaine: string, titre: string, resume: string, exemples: list<string>, tarif_indicatif: string, formules: list<array{nom: string, prix: string, description: string}>}>
+     */
+    private function catalogueServices(): array
+    {
+        $developpement = 'Développement & solutions numériques';
+        $technique = 'Mise en ligne, maintenance & audit';
+        $communication = 'Communication digitale & rédaction web';
+        $offresCombinees = 'Offres combinées';
+
+        return [
             [
+                'domaine' => $developpement,
                 'titre' => 'Applications web & systèmes de gestion',
                 'resume' => 'Des outils adaptés à votre fonctionnement, qui centralisent l’information et réduisent les doubles saisies.',
-                'exemples' => ['Inscriptions et dossiers scolaires', 'Clients, ventes et stocks', 'Tableaux de bord et exports'],
+                'exemples' => ['Inscriptions et dossiers scolaires', 'Clients, ventes, stocks et facturation', 'Réservations, billetterie et rendez-vous', 'Tableaux de bord, exports Excel et PDF'],
                 'tarif_indicatif' => 'À partir de 250 $',
                 'formules' => [
-                    ['nom' => 'Essentiel', 'prix' => 'Dès 250 $', 'description' => 'Un besoin ciblé et un périmètre fonctionnel limité.'],
-                    ['nom' => 'Professionnel', 'prix' => 'Dès 600 $', 'description' => 'Une application avec plusieurs modules et des règles de gestion plus avancées.'],
-                    ['nom' => 'Sur mesure', 'prix' => 'Sur devis', 'description' => 'Un projet spécifique, complexe ou nécessitant une analyse approfondie.'],
+                    ['nom' => 'Starter', 'prix' => 'Dès 250 $', 'description' => 'Un besoin ciblé et un périmètre fonctionnel limité.'],
+                    ['nom' => 'Business', 'prix' => 'Dès 600 $', 'description' => 'Une application avec plusieurs modules et des règles de gestion plus avancées.'],
+                    ['nom' => 'Premium', 'prix' => 'Sur devis', 'description' => 'Périmètre étendu, rôles et permissions, intégrations (API, paiement) et accompagnement renforcé.'],
+                    ['nom' => 'Sur mesure', 'prix' => 'Sur devis', 'description' => 'Un projet spécifique ou complexe : étude préalable, cahier des charges et proposition détaillée.'],
                 ],
             ],
             [
+                'domaine' => $developpement,
+                'titre' => 'Sites web professionnels',
+                'resume' => 'Une présence en ligne claire et rapide, administrable, pensée pour transformer un visiteur en contact.',
+                'exemples' => ['Site vitrine ou institutionnel', 'Landing page de campagne', 'Portfolio ou blog administrable', 'Site événementiel ou catalogue'],
+                'tarif_indicatif' => 'À partir de 100 $',
+                'formules' => [
+                    ['nom' => 'Starter', 'prix' => 'Dès 100 $', 'description' => 'Une page de présentation ou une landing page simple.'],
+                    ['nom' => 'Business', 'prix' => 'Dès 250 $', 'description' => 'Un site vitrine de plusieurs pages, adapté au mobile, avec formulaire de contact.'],
+                    ['nom' => 'Premium', 'prix' => 'Sur devis', 'description' => 'Espace d’administration, blog ou catalogue, rédaction des pages et SEO de départ.'],
+                    ['nom' => 'Sur mesure', 'prix' => 'Sur devis', 'description' => 'Fonctionnalités avancées, boutique en ligne ou intégrations spécifiques.'],
+                ],
+            ],
+            [
+                'domaine' => $developpement,
                 'titre' => 'Digitalisation des processus',
                 'resume' => 'Analyse de vos méthodes de travail, modélisation et proposition d’un processus plus simple, outillé ou non.',
-                'exemples' => ['Diagnostic des points de blocage', 'Modélisation UML / BPMN', 'Plan d’amélioration priorisé'],
+                'exemples' => ['Diagnostic des points de blocage', 'Modélisation UML / BPMN', 'Automatisation des tâches répétitives', 'Plan d’amélioration priorisé'],
                 'tarif_indicatif' => 'À partir de 200 $',
                 'formules' => [
                     ['nom' => 'Starter', 'prix' => 'Dès 200 $', 'description' => 'Diagnostic ciblé et recommandations prioritaires.'],
                     ['nom' => 'Business', 'prix' => 'Dès 500 $', 'description' => 'Analyse plus complète, modélisation et plan d’amélioration.'],
+                    ['nom' => 'Premium', 'prix' => 'Sur devis', 'description' => 'Analyse, conception de la solution, automatisation et formation des utilisateurs.'],
                     ['nom' => 'Sur mesure', 'prix' => 'Sur devis', 'description' => 'Mission étendue ou accompagnement de transformation.'],
                 ],
             ],
             [
-                'titre' => 'Sites web professionnels',
-                'resume' => 'Une présence en ligne claire et rapide, administrable, pensée pour transformer un visiteur en contact.',
-                'exemples' => ['Site vitrine ou institutionnel', 'Landing page', 'Portfolio avec administration'],
-                'tarif_indicatif' => 'À partir de 100 $',
-                'formules' => [
-                    ['nom' => 'Starter', 'prix' => 'Dès 100 $', 'description' => 'Page de présentation ou landing page simple.'],
-                    ['nom' => 'Business', 'prix' => 'Dès 250 $', 'description' => 'Site vitrine de plusieurs pages avec contenu structuré.'],
-                    ['nom' => 'Sur mesure', 'prix' => 'Sur devis', 'description' => 'Fonctionnalités avancées, espace d’administration ou intégrations.'],
-                ],
-            ],
-            [
+                'domaine' => $technique,
                 'titre' => 'Maintenance & accompagnement',
                 'resume' => 'Corrections, mises à jour, sauvegardes et petites évolutions pour qu’une solution reste utile dans le temps.',
-                'exemples' => ['Correction d’anomalies', 'Sauvegardes et mises à jour', 'Prise en main des utilisateurs'],
+                'exemples' => ['Correction d’anomalies', 'Sauvegardes et mises à jour', 'Nouvelles fonctionnalités', 'Prise en main des utilisateurs'],
                 'tarif_indicatif' => 'À partir de 50 $ / mois',
                 'formules' => [
                     ['nom' => 'Starter', 'prix' => '50 $ / mois', 'description' => 'Suivi de base et interventions limitées selon accord.'],
                     ['nom' => 'Business', 'prix' => '100 $ / mois', 'description' => 'Suivi régulier et priorité définie au contrat.'],
+                    ['nom' => 'Premium', 'prix' => 'Sur devis', 'description' => 'Évolutions planifiées chaque mois, suivi des performances et rapport d’intervention.'],
                     ['nom' => 'Sur mesure', 'prix' => 'Sur devis', 'description' => 'Support adapté aux contraintes et engagements convenus.'],
                 ],
             ],
+            [
+                'domaine' => $technique,
+                'titre' => 'Hébergement, mise en ligne & audit',
+                'resume' => 'Mettre votre site ou votre application en ligne proprement, puis vérifier qu’il reste rapide, sécurisé et bien référencé.',
+                'exemples' => ['Nom de domaine, DNS et HTTPS', 'Déploiement et migration', 'E-mails professionnels', 'Audit technique et de performance'],
+                'tarif_indicatif' => 'Sur devis',
+                'formules' => [
+                    ['nom' => 'Starter', 'prix' => 'Sur devis', 'description' => 'Conseil d’hébergement, domaine et mise en ligne d’un site existant.'],
+                    ['nom' => 'Business', 'prix' => 'Sur devis', 'description' => 'Déploiement d’une application, HTTPS, sauvegardes et e-mails professionnels.'],
+                    ['nom' => 'Premium', 'prix' => 'Sur devis', 'description' => 'Migration complète, audit technique et recommandations priorisées.'],
+                    ['nom' => 'Sur mesure', 'prix' => 'Sur devis', 'description' => 'Infrastructure ou contraintes particulières, étudiées au cas par cas.'],
+                ],
+            ],
+            [
+                'domaine' => $communication,
+                'titre' => 'Community management & réseaux sociaux',
+                'resume' => 'Un domaine que je développe en complément du code : des profils cohérents, une ligne éditoriale et des publications régulières.',
+                'exemples' => ['Audit de présence numérique', 'Création et optimisation des profils', 'Ligne éditoriale et calendrier', 'Publications, modération et rapport mensuel'],
+                'tarif_indicatif' => 'Sur devis',
+                'formules' => [
+                    ['nom' => 'Starter', 'prix' => 'Sur devis', 'description' => 'Audit et optimisation des profils, bios et informations de contact.'],
+                    ['nom' => 'Business', 'prix' => 'Sur devis', 'description' => 'Gestion mensuelle d’une ou deux plateformes : calendrier, publications et modération.'],
+                    ['nom' => 'Premium', 'prix' => 'Sur devis', 'description' => 'Plusieurs plateformes, carrousels et stories, animation de la communauté et rapport mensuel.'],
+                    ['nom' => 'Sur mesure', 'prix' => 'Sur devis', 'description' => 'Campagne ou accompagnement spécifique, défini ensemble.'],
+                ],
+            ],
+            [
+                'domaine' => $communication,
+                'titre' => 'Rédaction web & SEO',
+                'resume' => 'Des textes clairs qui expliquent ce que vous faites, et des pages structurées pour être trouvées sur Google.',
+                'exemples' => ['Pages d’accueil et de services', 'Articles de blog', 'Recherche de mots-clés', 'SEO technique de base et Search Console'],
+                'tarif_indicatif' => 'Sur devis',
+                'formules' => [
+                    ['nom' => 'Starter', 'prix' => 'Sur devis', 'description' => 'Rédaction ou réécriture d’une page clé.'],
+                    ['nom' => 'Business', 'prix' => 'Sur devis', 'description' => 'Les pages principales d’un site, optimisées pour le référencement.'],
+                    ['nom' => 'Premium', 'prix' => 'Sur devis', 'description' => 'Pages, articles réguliers, maillage interne et suivi dans Search Console.'],
+                    ['nom' => 'Sur mesure', 'prix' => 'Sur devis', 'description' => 'Stratégie éditoriale SEO adaptée à votre activité.'],
+                ],
+            ],
+            [
+                'domaine' => $offresCombinees,
+                'titre' => 'Présence numérique clé en main',
+                'resume' => 'Un seul interlocuteur pour lancer votre activité en ligne : le site, ses textes et vos profils sociaux, alignés sur la même identité.',
+                'exemples' => ['Site web et rédaction des pages', 'SEO de départ', 'Profils sociaux configurés', 'Plan de communication initial'],
+                'tarif_indicatif' => 'Sur devis',
+                'formules' => [
+                    ['nom' => 'Starter', 'prix' => 'Sur devis', 'description' => 'Landing page, textes et deux profils sociaux optimisés.'],
+                    ['nom' => 'Business', 'prix' => 'Sur devis', 'description' => 'Site vitrine, rédaction, SEO de départ et profils sociaux.'],
+                    ['nom' => 'Premium', 'prix' => 'Sur devis', 'description' => 'Tout le Business, plus un premier mois de publications et un rapport.'],
+                    ['nom' => 'Sur mesure', 'prix' => 'Sur devis', 'description' => 'Lancement de boutique en ligne ou d’activité, défini ensemble.'],
+                ],
+            ],
+            [
+                'domaine' => $offresCombinees,
+                'titre' => 'Présence digitale suivie',
+                'resume' => 'Un abonnement pour que le site et les réseaux restent vivants : maintenance, contenus à jour et suivi des résultats.',
+                'exemples' => ['Maintenance du site', 'Mises à jour des contenus', 'Gestion des réseaux sociaux', 'Rapport mensuel'],
+                'tarif_indicatif' => 'Sur devis',
+                'formules' => [
+                    ['nom' => 'Starter', 'prix' => 'Sur devis', 'description' => 'Maintenance du site et mises à jour ponctuelles.'],
+                    ['nom' => 'Business', 'prix' => 'Sur devis', 'description' => 'Maintenance, contenus à jour et une plateforme sociale gérée.'],
+                    ['nom' => 'Premium', 'prix' => 'Sur devis', 'description' => 'Plusieurs plateformes, évolutions du site et rapport détaillé.'],
+                    ['nom' => 'Sur mesure', 'prix' => 'Sur devis', 'description' => 'Accompagnement continu adapté à votre rythme.'],
+                ],
+            ],
         ];
+    }
 
-        foreach ($services as $ordre => $service) {
-            Service::query()->firstOrCreate(['slug' => Str::slug($service['titre'])], [
-                ...$service,
-                'domaine' => 'Développement & digitalisation',
-                'actif' => true,
-                'ordre' => $ordre,
-            ]);
+    /**
+     * Refonte de décembre 2026 sur une base déjà remplie : ne touche qu’aux valeurs
+     * encore identiques au contenu de départ, jamais à ce qui a été modifié dans l’administration.
+     */
+    private function refonteDecembre2026(): void
+    {
+        $ancienTitre = 'Développeur de solutions numériques';
+        $profil = ConfigurationPortfolio::query()->find(1);
+
+        if ($profil?->titre_professionnel === $ancienTitre) {
+            $profil->update(['titre_professionnel' => 'Software Engineer']);
+        }
+
+        if ($profil && str_starts_with((string) $profil->biographie_courte, 'Développeur web basé à Kinshasa.')) {
+            $profil->update(['biographie_courte' => preg_replace('/^Développeur web basé/u', 'Software Engineer basé', $profil->biographie_courte)]);
+        }
+
+        $anciensNoms = ['Essentiel' => 'Starter', 'Professionnel' => 'Business'];
+
+        foreach ($this->catalogueServices() as $nouveau) {
+            $service = Service::query()->where('slug', Str::slug($nouveau['titre']))->first();
+
+            if (! $service || collect($service->formules)->contains('nom', 'Premium')) {
+                continue;
+            }
+
+            $prixActuels = collect($service->formules)->map(fn (array $formule): array => [$anciensNoms[$formule['nom']] ?? $formule['nom'], $formule['prix']]);
+            $prixDeDepart = collect($nouveau['formules'])->reject(fn (array $formule): bool => $formule['nom'] === 'Premium')->map(fn (array $formule): array => [$formule['nom'], $formule['prix']]);
+
+            if ($prixActuels->values()->all() === $prixDeDepart->values()->all()) {
+                $service->update(['formules' => $nouveau['formules'], 'exemples' => $nouveau['exemples'], 'domaine' => $nouveau['domaine']]);
+            }
         }
     }
 
